@@ -144,6 +144,28 @@ menuToggle.addEventListener(
                 "open"
             );
 
+            document.addEventListener(
+                "keydown",
+                function (event) {
+                    if (event.key !== "Escape") {
+                        return;
+                    }
+
+                    if (skillDetails.classList.contains("show")) {
+                        skillDetails.classList.remove("show");
+                        closeSkill.focus();
+                    }
+
+                    if (projectDetails.classList.contains("show")) {
+                        projectDetails.classList.remove("show");
+                        closeProject.focus();
+                    }
+
+                    mainNav.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                }
+            );
+
         this.setAttribute(
             "aria-expanded",
             String(isOpen)
@@ -703,14 +725,26 @@ formulaire.addEventListener(
     function (event) {
 
         event.preventDefault();
+        const status =
+            document.getElementById("contactStatus");
+        status.textContent = "Envoi du message…";
 
-
-        alert(
-            "Merci ! Votre message a bien été pris en compte."
-        );
-
-
-        formulaire.reset();
+        fetch(formulaire.dataset.endpoint, {
+            method: "POST",
+            body: new FormData(formulaire),
+            headers: { Accept: "application/json" }
+        })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("Le service a refusé le message.");
+                }
+                formulaire.reset();
+                status.textContent = "Votre message a été transmis.";
+            })
+            .catch(function () {
+                status.textContent =
+                    "L’envoi a échoué. Vérifiez votre connexion ou réessayez plus tard.";
+            });
 
     }
 );

@@ -69,6 +69,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <!-- =========================
          BARRE DE PROGRESSION
@@ -126,6 +127,10 @@
                 </li>
 
                 <li>
+                    <a href="#" data-section="galerie">Galerie</a>
+                </li>
+
+                <li>
                     <a href="#" data-section="contact">Contact</a>
                 </li>
 
@@ -140,7 +145,7 @@
          CONTENU PRINCIPAL
     =================================================== -->
 
-    <main>
+    <main id="contenu">
 
 
         <!-- =========================
@@ -167,11 +172,10 @@
                 Je suis Elvis MBANZE, un passionné du développement web, de la programmation, des bases de données et des solutions numériques modernes.
             </p>
 
-            <button type="button"
-                    class="btn"
-                    data-section-button="apropos">
+            <a href="parcours.html"
+               class="btn">
                 Découvrir mon parcours
-            </button>
+            </a>
 
         </section>
 
@@ -276,12 +280,14 @@
 
             <div class="apropos-gallery">
                 <img src="image/photo1.png"
-                     alt="Photo 1 de Elvis MBANZE">
+                     alt="Portrait de Elvis MBANZE"
+                     loading="lazy">
                 <img src="image/IMG-20260823-WA0008 copie.jpg"
-                     alt="Photo 3 de Elvis MBANZE">
+                     alt="Elvis MBANZE lors d'un moment personnel"
+                     loading="lazy">
             </div>
 
-           <video controls width="100%">
+           <video controls width="100%" preload="metadata">
     <source src="doc.pdf/programmation.mp4" type="video/mp4">
     Votre navigateur ne prend pas en charge la vidéo.
 </video>
@@ -638,12 +644,14 @@
 
                 <img
                     src="image/photo1.png"
-                    alt="Galerie Elvis MBANZE"
+                    alt="Portrait dans la galerie d'Elvis MBANZE"
+                    loading="lazy"
                 >
 
                 <img
                     src="image/IMG-20260823-WA0008 copie.jpg"
-                    alt="Galerie Elvis MBANZE"
+                    alt="Moment personnel dans la galerie d'Elvis MBANZE"
+                    loading="lazy"
                 >
 
             </div>
@@ -688,7 +696,10 @@
             </div>
 
 
-            <form id="contactForm">
+            <form id="contactForm" action="https://formsubmit.co/elvismbanze78@gmail.com" data-endpoint="https://formsubmit.co/ajax/elvismbanze78@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Nouveau message depuis le site d’Elvis MBANZE">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
 
                 <label for="nom">
                     Nom
@@ -696,6 +707,7 @@
 
                 <input
                     id="nom"
+                    name="name"
                     type="text"
                     placeholder="Votre nom"
                     required
@@ -708,6 +720,7 @@
 
                 <input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="Votre email"
                     required
@@ -720,6 +733,7 @@
 
                 <textarea
                     id="message"
+                    name="message"
                     placeholder="Votre message"
                     required
                 ></textarea>
@@ -728,6 +742,11 @@
                 <button type="submit">
                     Envoyer
                 </button>
+
+                <p id="contactStatus"
+                   class="contact-status"
+                   role="status"
+                   aria-live="polite"></p>
 
             </form>
 

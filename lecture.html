@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lecture des articles publiés par Elvis MBANZE.">
+    <meta name="author" content="Elvis MBANZE">
+    <meta name="theme-color" content="#0b3d91">
+    <title>Lecture | Elvis MBANZE</title>
+    <link rel="icon" href="image/photo.jpg" sizes="any">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="parcours.css">
+    <link rel="stylesheet" href="interieur.css">
+</head>
+<body class="parcours-site">
+    <a class="parcours-skip-link" href="#contenu">Aller au contenu</a>
+    <header class="parcours-header">
+        <a class="logo parcours-logo" href="index.html"><h1>Elvis MBANZE</h1></a>
+        <button class="interior-nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
+        <nav id="main-nav" class="parcours-nav" aria-label="Navigation principale">
+            <ul>
+                <li><a href="apropos.html">À propos</a></li><li><a href="parcours.html">Parcours</a></li>
+                <li><a href="competences.html">Compétences</a></li><li><a href="projets.html">Réalisations</a></li>
+                <li><a href="publications.html" aria-current="page">Publications &amp; Ressources</a></li>
+                <li><a href="vision.html">Vision</a></li><li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="contenu">
+        <section class="parcours-page-hero">
+            <p class="parcours-eyebrow">PUBLICATIONS &amp; RESSOURCES</p>
+            <h2>Lecture</h2>
+            <p id="article-description">Un article publié dans mon espace personnel.</p>
+        </section>
+        <article id="article-content" class="parcours-article">
+            <img id="article-cover" class="parcours-article-cover" src="image/couverture-document.svg" alt="">
+            <h2 id="article-title">Chargement de l’article…</h2>
+            <p id="article-meta" class="parcours-article-meta"></p>
+            <div id="article-body" class="parcours-article-body"></div>
+        </article>
+        <p id="article-not-found" class="parcours-library-empty parcours-content" hidden>Aucun article publié ne correspond à cette adresse.</p>
+    </main>
+    <footer class="parcours-footer"><p>© 2026 Elvis MBANZE Mangando</p><p>Portfolio personnel</p></footer>
+    <script src="interieur.js" defer></script>
+    <script src="lecture.js" defer></script>
+</body>
+</html>
