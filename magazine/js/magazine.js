@@ -341,8 +341,9 @@
     if (can) can.setAttribute("href", location.origin + location.pathname + "?slug=" + encodeURIComponent(c.slug));
 
     const emb = c.video_url ? embed(c.video_url) : "";
-    const player = emb ? `<div class="video"><iframe src="${esc(emb)}" title="${esc(c.title)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : "";
-    const vlink = c.video_url && !emb && safeUrl(c.video_url) ? `<a class="btn" href="${esc(safeUrl(c.video_url))}" target="_blank" rel="noopener noreferrer">Voir la vidéo</a>` : "";
+    const localVideo = c.video_url && /^data:video\//.test(c.video_url);
+    const player = emb ? `<div class="video"><iframe src="${esc(emb)}" title="${esc(c.title)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : localVideo ? `<div class="video"><video controls src="${esc(safeUrl(c.video_url))}"></video></div>` : "";
+    const vlink = c.video_url && !emb && !localVideo && safeUrl(c.video_url) ? `<a class="btn" href="${esc(safeUrl(c.video_url))}" target="_blank" rel="noopener noreferrer">Voir la vidéo</a>` : "";
     const src = safeUrl(c.source_url) ? `<a class="btn" href="${esc(safeUrl(c.source_url))}" target="_blank" rel="noopener noreferrer">${c.kind === "event" ? "Site officiel de l’événement" : "Lire la source originale"}</a>` : "";
     const file = safeUrl(c.file_url) ? `<a class="btn" href="${esc(safeUrl(c.file_url))}" target="_blank" rel="noopener noreferrer">Télécharger le document</a>` : "";
     const acts = vlink + src + file;

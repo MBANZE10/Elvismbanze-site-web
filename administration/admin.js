@@ -75,7 +75,8 @@
           <label id="source-field" hidden>Source ou organisateur<input name="source_name" placeholder="Nom de la source ou organisateur"></label>
           <label id="source-link-field" hidden>Lien officiel ou lien de la source<input name="source_url" type="url" placeholder="https://..."></label>
           <label id="event-field" hidden>Date et heure de l'événement en ligne<input name="event_date" type="datetime-local"></label>
-          <label id="resource-field" hidden>Ressource téléchargeable ou lien externe<input name="file_url" type="url" placeholder="https://.../document.pdf"></label>
+          <label id="resource-field" hidden>Ressource téléchargeable ou lien externe<input name="file_url" type="url" placeholder="https://.../document.pdf"><div class="file-import"><input type="file" id="composer-file" accept=".pdf,.doc,.docx,.zip,.txt,.mp3,.m4a,.wav"><button type="button" id="import-file">Importer un fichier</button><span id="file-name">PDF, DOC, ZIP, audio ou document</span></div></label>
+          <label id="video-upload-field" hidden>Importer une vidéo depuis cet appareil<input type="file" id="composer-video" accept="video/mp4,video/webm,video/ogg"><span id="video-name">MP4, WebM ou OGG</span></label>
           <div class="schedule-row"><label>Publication<input name="published_at" type="datetime-local"></label><label class="chk"><input type="checkbox" name="featured"> Mettre à la une</label></div>
           <div class="composer-actions"><button type="button" id="draft" class="secondary">Enregistrer un brouillon</button><button type="submit" class="primary" id="publish-now">Publier maintenant</button></div>
         </form>
@@ -90,6 +91,7 @@
       $("#source-link-field").hidden = !["news", "event", "article", "innovation", "resource"].includes(kind);
       $("#event-field").hidden = kind !== "event";
       $("#resource-field").hidden = kind !== "resource";
+      $("#video-upload-field").hidden = kind !== "video";
     };
     el.querySelectorAll(".format-tab").forEach((b) => (b.onclick = () => { el.querySelectorAll(".format-tab").forEach((x) => x.classList.remove("on")); b.classList.add("on"); applyKind(b.dataset.kind); }));
     $("#advanced").onclick = () => editor(el);
@@ -98,6 +100,9 @@
     f.elements.title.oninput = f.elements.summary.oninput = preview;
     $("#paste-image").onclick = () => { const u = prompt("Collez l’adresse publique de l’image ou utilisez une image déjà en ligne :"); if (u) { f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; } };
     $("#composer-image").onchange = async (e) => { if (!e.target.files[0]) return; try { note("Import de l’image…", true); const u = await upload(e.target.files[0], "images"); f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; note("Image prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+    $("#import-file").onclick = () => $("#composer-file").click();
+    $("#composer-file").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import du fichier…", true); const u = await upload(file, "files"); f.elements.file_url.value = u; $("#file-name").textContent = file.name + " — prêt"; note("Fichier prêt à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+    $("#composer-video").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import de la vidéo…", true); const u = await upload(file, "videos"); f.elements.video_url.value = u; $("#video-name").textContent = file.name + " — prêt"; $("#preview-image").innerHTML = `<video src="${esc(safeUrl(u))}" controls></video>`; note("Vidéo prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
 
     const save = async (draft) => {
       if (!f.reportValidity()) return;
@@ -129,11 +134,13 @@
 
   async function upload(file, folder) {
     if (!db) {
-      if (file.size > 4 * 1024 * 1024) throw new Error("Les images locales sont limitées à 4 Mo.");
+      if (file.size > 8 * 1024 * 1024) throw new Error("Le fichier local est limité à 8 Mo.");
+      if (!/^image\//.test(file.type) && folder === "images") throw new Error("Choisissez une image valide.");
+      if (/^video\//.test(file.type) && file.size > 8 * 1024 * 1024) throw new Error("La vidéo locale est limitée à 8 Mo.");
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error || new Error("Impossible de lire l’image."));
+        reader.onerror = () => reject(reader.error || new Error("Impossible de lire le fichier."));
         reader.readAsDataURL(file);
       });
     }
