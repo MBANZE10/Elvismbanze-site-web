@@ -76,7 +76,7 @@
           <label id="source-link-field" hidden>Lien officiel ou lien de la source<input name="source_url" type="url" placeholder="https://..."></label>
           <label id="event-field" hidden>Date et heure de l'événement en ligne<input name="event_date" type="datetime-local"></label>
           <label id="resource-field" hidden>Ressource téléchargeable ou lien externe<input name="file_url" type="url" placeholder="https://.../document.pdf"><div class="file-import"><input type="file" id="composer-file" accept=".pdf,.doc,.docx,.zip,.txt,.mp3,.m4a,.wav"><button type="button" id="import-file">Importer un fichier</button><span id="file-name">PDF, DOC, ZIP, audio ou document</span></div></label>
-          <label id="video-upload-field" hidden>Importer une vidéo depuis cet appareil<input type="file" id="composer-video" accept="video/mp4,video/webm,video/ogg"><span id="video-name">MP4, WebM ou OGG</span></label>
+          <label id="video-upload-field" hidden>Importer une vidéo depuis cet appareil<input type="file" id="composer-video" accept="video/mp4,video/webm,video/ogg"><div class="video-actions"><button type="button" id="compress-video">Compresser la vidéo</button><span id="video-name">MP4, WebM ou OGG</span></div></label>
           <div class="schedule-row"><label>Publication<input name="published_at" type="datetime-local"></label><label class="chk"><input type="checkbox" name="featured"> Mettre à la une</label></div>
           <div class="composer-actions"><button type="button" id="draft" class="secondary">Enregistrer un brouillon</button><button type="submit" class="primary" id="publish-now">Publier maintenant</button></div>
         </form>
@@ -103,7 +103,11 @@
     $("#composer-image").onchange = async (e) => { if (!e.target.files[0]) return; try { note("Import de l’image…", true); const u = await upload(e.target.files[0], "images"); f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; $("#cover-drop").innerHTML = `<img src="${esc(safeUrl(u))}" alt="" style="width:100%;height:7.5rem;object-fit:cover;border-radius:6px">`; note("Image prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
     $("#import-file").onclick = () => $("#composer-file").click();
     $("#composer-file").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import du fichier…", true); const u = await upload(file, "files"); f.elements.file_url.value = u; $("#file-name").textContent = file.name + " — prêt"; note("Fichier prêt à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
-    $("#composer-video").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import de la vidéo…", true); const u = await upload(file, "videos"); f.elements.video_url.value = u; $("#video-name").textContent = file.name + " — prêt"; $("#preview-image").innerHTML = `<video src="${esc(safeUrl(u))}" controls></video>`; note("Vidéo prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+    let selectedVideo = null;
+    $("#composer-video").onchange = async (e) => { if (!e.target.files[0]) return; selectedVideo = e.target.files[0]; $("#video-name").textContent = selectedVideo.name + " — " + Math.max(1, Math.round(selectedVideo.size / 1024 / 1024)) + " Mo"; $("#compress-video").hidden = selectedVideo.size <= 20 * 1024 * 1024; };
+    $("#compress-video").onclick = async () => { if (!selectedVideo) return note("Choisissez d’abord une vidéo."); try { const file = await compressVideo(selectedVideo); selectedVideo = file; $("#video-name").textContent = file.name + " — " + Math.max(1, Math.round(file.size / 1024 / 1024)) + " Mo"; note("Vidéo compressée.", true); } catch (x) { note("Compression impossible : " + x.message); } };
+    const importVideo = async () => { if (!selectedVideo) return note("Choisissez une vidéo."); try { note("Import de la vidéo…", true); const u = await upload(selectedVideo, "videos"); f.elements.video_url.value = u; $("#video-name").textContent = selectedVideo.name + " — prêt"; $("#preview-image").innerHTML = `<video src="${esc(safeUrl(u))}" controls></video>`; note("Vidéo prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+    $("#video-upload-field").addEventListener("change", () => { if (selectedVideo && selectedVideo.size <= 20 * 1024 * 1024) importVideo(); });
 
     const save = async (draft) => {
       if (!f.reportValidity()) return;
@@ -132,6 +136,24 @@
     };
     $("#draft").onclick = () => save(true);
     f.onsubmit = (e) => { e.preventDefault(); save(false); };
+  }
+
+  async function compressVideo(file) {
+    if (!window.FFmpegWASM) throw new Error("Le moteur de compression n’est pas disponible. Utilisez YouTube ou Vimeo.");
+    const { FFmpeg } = window.FFmpegWASM;
+    const ffmpeg = new FFmpeg();
+    ffmpeg.on("log", () => {});
+    await ffmpeg.load({
+      coreURL: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
+      wasmURL: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm"
+    });
+    const input = "source." + (file.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "") || "source.mp4";
+    await ffmpeg.writeFile(input, await file.arrayBuffer());
+    await ffmpeg.exec(["-i", input, "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "compressed.mp4"]);
+    const data = await ffmpeg.readFile("compressed.mp4");
+    const blob = new Blob([data], { type: "video/mp4" });
+    if (blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + "-compact.mp4", { type: "video/mp4" });
   }
 
   async function upload(file, folder) {
