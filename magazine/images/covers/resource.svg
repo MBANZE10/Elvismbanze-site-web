@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#12305f" stroke-width="1"/></pattern></defs>
+<rect width="960" height="640" fill="#0a1a33"/><rect width="960" height="640" fill="url(#g)"/>
+<rect x="330" y="120" width="270" height="350" rx="8" fill="#1a4a8f" /><path d="M378 160 H580 L640 220 V502 a8 8 0 0 1 -8 8 H378 a8 8 0 0 1 -8 -8 V168 a8 8 0 0 1 8 -8 Z" fill="#eaf1ff"/><path d="M580 160 V212 a8 8 0 0 0 8 8 H640 Z" fill="#9cc2ff"/><rect x="400" y="250" width="200" height="12" rx="3" fill="#5b7db8" /><rect x="400" y="280" width="160" height="12" rx="3" fill="#5b7db8" /><rect x="400" y="310" width="200" height="12" rx="3" fill="#5b7db8" /><rect x="400" y="340" width="120" height="12" rx="3" fill="#5b7db8" /><circle cx="505" cy="420" r="50" fill="#f0a500"/><path d="M505 392 V440 M483 420 L505 442 L527 420 M481 462 H529" fill="none" stroke="#0a1a33" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

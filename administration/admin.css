@@ -1,0 +1,48 @@
+/* Administration : interface utilitaire, volontairement distincte du magazine. */
+:root{--ink:#14213d;--blue:#0b3d91;--line:#d3dae6;--bg:#f4f6fa;--bad:#b3261e;--good:#1b6e3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+#admin{max-width:1100px;margin:0 auto;padding:1rem}
+h1,h2,h3{line-height:1.2}
+.top{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:.75rem 1rem;margin:-1rem -1rem 1rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.4rem}
+.top a{color:#fff}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--ink);padding:.45rem .8rem;cursor:pointer}
+button:hover{background:#e8edf5}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--ink)}
+button.danger{border-color:var(--bad);color:var(--bad)}
+.top button{background:transparent;color:#fff;border-color:#8da2c5}
+.top button:hover{background:#26375f}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+input,select,textarea{width:100%;padding:.5rem;border:1px solid #8da2c5;background:#fff}
+input[type=checkbox]{width:auto}
+.login{max-width:24rem;margin:10vh auto;background:#fff;padding:1.5rem;border:1px solid var(--line)}
+label{display:block;margin-bottom:.9rem;font-weight:600}
+label input,label select,label textarea{font-weight:400;margin-top:.25rem}
+label span{display:block;font-weight:400;margin-top:.3rem}
+.publish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin-top:1rem}
+.publish-card{min-height:8.5rem;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);padding:1rem}
+.publish-card b{font-size:1.15rem}
+.publish-card span{color:#51607a;font-weight:400}
+.publish-card:hover{background:#edf3fb;border-left-color:var(--ink);transform:translateY(-1px)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+.row input,.row select{width:auto;flex:1 1 12rem}
+.editor{background:#fff;border:1px solid var(--line);padding:1rem}
+.chk{font-weight:400}
+.hint{color:#51607a;font-size:.92rem}
+#msg{min-height:1.5rem;font-weight:600}
+.ok{color:var(--good)}
+.err{color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:#fff;margin:.8rem 0}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem}
+.stats div{background:#fff;border:1px solid var(--line);padding:.8rem 1rem}
+.stats b{display:block;font-size:2rem}
+.prop{background:#fff;border:1px solid var(--line);padding:.2rem 1rem;margin-bottom:.8rem}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.8rem;margin-top:1rem}
+.media figure{margin:0;background:#fff;border:1px solid var(--line);padding:.5rem;font-size:.88rem;overflow-wrap:anywhere}
+.media img,.media .file{width:100%;height:7rem;object-fit:cover;display:grid;place-items:center;background:var(--bg);font-weight:700}
+.media button{margin-top:.3rem;padding:.25rem .5rem;font-size:.85rem}

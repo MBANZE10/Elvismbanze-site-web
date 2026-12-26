@@ -1,0 +1,1147 @@
+.parcours-site {
+    background: var(--fond);
+}
+
+.parcours-skip-link {
+    position: absolute;
+    top: -60px;
+    left: 16px;
+    z-index: 10001;
+    padding: 10px 16px;
+    border-radius: 0 0 8px 8px;
+    background: var(--jaune);
+    color: #111;
+    font-weight: 700;
+}
+
+.parcours-skip-link:focus {
+    top: 0;
+}
+
+.parcours-header {
+    gap: 24px;
+    min-height: 76px;
+}
+
+.parcours-logo {
+    flex-shrink: 0;
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+.parcours-nav {
+    display: block;
+    width: auto;
+    margin-left: auto;
+}
+
+.parcours-header .parcours-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px 22px;
+    padding: 0;
+}
+
+.parcours-header .parcours-nav li {
+    width: auto;
+}
+
+.parcours-header .parcours-nav a {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.parcours-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: clamp(32px, 7vw, 90px);
+    padding: clamp(56px, 8vw, 100px) max(7%, calc((100% - 1120px) / 2));
+    color: var(--blanc);
+    background:
+        radial-gradient(circle at 8% 12%, rgba(255, 215, 0, 0.13), transparent 28%),
+        linear-gradient(135deg, var(--bleu-fonce), var(--bleu-clair));
+}
+
+.parcours-hero-copy {
+    max-width: 760px;
+}
+
+.parcours-eyebrow {
+    margin-bottom: 12px;
+    color: var(--bleu);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.parcours-hero .parcours-eyebrow {
+    color: var(--jaune);
+}
+
+.parcours-hero h2 {
+    max-width: 760px;
+    margin-bottom: 20px;
+    font-size: clamp(36px, 5.3vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -1.2px;
+}
+
+.parcours-lead {
+    max-width: 680px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(16px, 1.8vw, 19px);
+}
+
+.parcours-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    margin-top: 30px;
+}
+
+.parcours-secondary-link {
+    color: var(--blanc);
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.parcours-secondary-link span,
+.parcours-inline-link span {
+    color: var(--jaune);
+}
+
+.parcours-portrait {
+    width: 220px;
+    height: 220px;
+    border: 5px solid rgba(255, 255, 255, 0.92);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.parcours-content {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 10px 28px 76px;
+}
+
+.parcours-section {
+    padding: 70px 0 12px;
+    scroll-margin-top: 100px;
+}
+
+.parcours-section-heading {
+    max-width: 760px;
+    margin-bottom: 30px;
+}
+
+.parcours-section-heading h2 {
+    margin-bottom: 10px;
+    color: var(--bleu);
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.parcours-section-heading > p:not(.parcours-eyebrow) {
+    color: var(--gris);
+}
+
+.parcours-intro-card,
+.parcours-feature-card,
+.parcours-thanks-card {
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid rgba(11, 61, 145, 0.07);
+    border-radius: 18px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+
+.parcours-intro-card p + p,
+.parcours-thanks-card p + p {
+    margin-top: 16px;
+}
+
+.parcours-intro-card strong {
+    color: var(--bleu);
+}
+
+.parcours-timeline {
+    display: grid;
+    gap: 14px;
+}
+
+.parcours-timeline-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--blanc);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.parcours-timeline-mark,
+.parcours-skill-card > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f0ff;
+    color: var(--bleu);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.parcours-timeline-item h3,
+.parcours-skill-card h3,
+.parcours-feature-card h3,
+.parcours-project-card h3 {
+    margin-bottom: 6px;
+    color: var(--bleu-fonce);
+    font-size: 19px;
+}
+
+.parcours-note {
+    margin-top: 16px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-skill-grid,
+.parcours-project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.parcours-skill-card,
+.parcours-project-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e6ecf5;
+    border-radius: 16px;
+    background: var(--blanc);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.parcours-skill-card > span {
+    margin-bottom: 20px;
+}
+
+.parcours-skill-card p,
+.parcours-project-card p,
+.parcours-feature-card p {
+    color: var(--gris);
+}
+
+.parcours-skill-link {
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parcours-skill-link strong {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--bleu);
+}
+
+.parcours-skill-link:hover,
+.parcours-skill-link:focus-visible {
+    transform: translateY(-3px);
+    border-color: #b8c9e5;
+    box-shadow: 0 10px 24px rgba(11, 61, 145, 0.12);
+}
+
+.parcours-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.parcours-card-kicker,
+.parcours-resource-type {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--bleu);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.parcours-feature-muted {
+    background: #f9fbfe;
+}
+
+.parcours-project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.parcours-project-number {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--bleu-clair);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.parcours-status {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #edf3fd;
+    color: var(--bleu);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.parcours-library-tools {
+    margin-bottom: 24px;
+    padding: 22px;
+    border: 1px solid #dfe8f5;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.parcours-search-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--bleu-fonce);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.parcours-search {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    border: 1px solid #cbd6e5;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.parcours-search:focus {
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.12);
+}
+
+.parcours-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+.parcours-filter {
+    padding: 8px 12px;
+    border: 1px solid #d7e0ed;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--bleu-fonce);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.parcours-filter:hover,
+.parcours-filter.is-active {
+    border-color: var(--bleu);
+    background: var(--bleu);
+    color: #fff;
+}
+
+.parcours-filter:focus-visible,
+.parcours-preview-button:focus-visible,
+.parcours-resource-actions a:focus-visible,
+.parcours-contact-links a:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+}
+
+.parcours-results {
+    margin-top: 14px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.parcours-resource-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid #e3eaf3;
+    border-radius: 15px;
+    background: var(--blanc);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.055);
+}
+
+.parcours-resource-card[hidden] {
+    display: none;
+}
+
+.parcours-resource-card h3 {
+    margin-bottom: 8px;
+    color: var(--bleu-fonce);
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.parcours-resource-card > p {
+    flex: 1;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.parcours-resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 20px;
+}
+
+.parcours-resource-actions a,
+.parcours-preview-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bleu);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.parcours-resource-actions a:hover,
+.parcours-preview-button:hover {
+    color: var(--bleu-clair);
+}
+
+.parcours-library-empty {
+    margin-top: 16px;
+    padding: 22px;
+    border: 1px dashed #b9c9df;
+    border-radius: 12px;
+    color: var(--gris);
+    text-align: center;
+}
+
+.parcours-library-empty[hidden] {
+    display: none;
+}
+
+.parcours-library-disclaimer {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--jaune);
+    border-radius: 0 10px 10px 0;
+    background: #fff;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-library-disclaimer strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--bleu-fonce);
+}
+
+.parcours-pdf-dialog {
+    width: min(1000px, calc(100% - 32px));
+    max-width: none;
+    height: min(88vh, 850px);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.parcours-pdf-dialog::backdrop {
+    background: rgba(4, 20, 48, 0.78);
+}
+
+.parcours-dialog-header {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 18px;
+    background: var(--bleu-fonce);
+    color: #fff;
+}
+
+.parcours-dialog-header h3 {
+    overflow: hidden;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.parcours-dialog-close {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.parcours-pdf-dialog iframe {
+    display: block;
+    width: 100%;
+    height: calc(100% - 100px);
+    border: 0;
+    background: #edf1f6;
+}
+
+.parcours-dialog-fallback {
+    padding: 8px 16px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-dialog-fallback a,
+.parcours-inline-link {
+    color: var(--bleu);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.parcours-reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.parcours-reflection-grid blockquote {
+    margin: 0;
+    border-left-color: var(--bleu);
+}
+
+.parcours-reflection-grid .parcours-note {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+.parcours-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.parcours-gallery-grid figure {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--ombre);
+}
+
+.parcours-gallery-grid img {
+    display: block;
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.parcours-gallery-grid a:hover img {
+    transform: scale(1.025);
+}
+
+.parcours-gallery-grid figcaption {
+    padding: 12px 16px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-vision {
+    padding: 34px clamp(24px, 5vw, 54px);
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eaf1fd, #fff);
+}
+
+.parcours-vision .parcours-section-heading {
+    margin-bottom: 18px;
+}
+
+.parcours-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.parcours-values span {
+    padding: 10px 16px;
+    border: 1px solid #d5e1f1;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--bleu);
+    font-weight: 700;
+}
+
+.parcours-values-copy {
+    max-width: 760px;
+    margin-top: 18px;
+    color: var(--gris);
+}
+
+.parcours-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: clamp(26px, 5vw, 48px);
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
+    color: #fff;
+}
+
+.parcours-contact .parcours-eyebrow {
+    color: var(--jaune);
+}
+
+.parcours-contact h2 {
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 38px);
+}
+
+.parcours-contact > div:first-child {
+    max-width: 590px;
+}
+
+.parcours-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.parcours-contact-links a {
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.parcours-contact-links a:hover {
+    border-color: var(--jaune);
+    color: var(--jaune);
+}
+
+.parcours-footer {
+    margin-top: 70px;
+}
+
+@media (max-width: 900px) {
+    .parcours-skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .parcours-library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .parcours-contact {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .parcours-header {
+        gap: 8px 16px;
+    }
+
+    .parcours-header .parcours-nav {
+        display: block;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .parcours-header .parcours-nav ul {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 4px 16px;
+    }
+
+    .parcours-header .parcours-nav li {
+        width: auto;
+        text-align: left;
+    }
+
+    .parcours-header .parcours-nav a {
+        padding: 5px 0;
+        font-size: 13px;
+    }
+
+    .parcours-hero {
+        grid-template-columns: minmax(0, 1fr) 150px;
+        gap: 24px;
+    }
+
+    .parcours-portrait {
+        width: 145px;
+        height: 145px;
+    }
+
+    .parcours-content {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .parcours-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .parcours-hero {
+        grid-template-columns: 1fr;
+        padding: 48px 22px;
+    }
+
+    .parcours-portrait {
+        grid-row: 1;
+        width: 118px;
+        height: 118px;
+        margin-bottom: 4px;
+    }
+
+    .parcours-hero h2 {
+        font-size: 36px;
+    }
+
+    .parcours-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .parcours-section {
+        padding-top: 54px;
+    }
+
+    .parcours-skill-grid,
+    .parcours-project-grid,
+    .parcours-library-grid,
+    .parcours-two-column,
+    .parcours-reflection-grid,
+    .parcours-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parcours-reflection-grid .parcours-note {
+        grid-column: auto;
+    }
+
+    .parcours-timeline-item {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .parcours-timeline-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .parcours-library-tools {
+        padding: 16px;
+    }
+
+    .parcours-contact-links {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .parcours-contact-links a {
+        white-space: normal;
+    }
+
+    .parcours-gallery-grid img {
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .parcours-gallery-grid img,
+    .parcours-filter {
+        transition: none;
+    }
+}
+
+.parcours-header .parcours-nav a[aria-current="page"] {
+    color: var(--jaune);
+}
+
+.parcours-page-hero {
+    padding: clamp(54px, 8vw, 88px) max(7%, calc((100% - 1120px) / 2));
+    color: var(--blanc);
+    background:
+        radial-gradient(circle at 8% 12%, rgba(255, 215, 0, 0.13), transparent 28%),
+        linear-gradient(135deg, var(--bleu-fonce), var(--bleu-clair));
+}
+
+.parcours-page-hero .parcours-eyebrow {
+    color: var(--jaune);
+}
+
+.parcours-page-hero h2 {
+    max-width: 860px;
+    margin-bottom: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 6vw, 60px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.12;
+}
+
+.parcours-page-hero > p:last-child {
+    max-width: 720px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(16px, 1.8vw, 19px);
+}
+
+.parcours-narrow {
+    max-width: 920px;
+}
+
+.parcours-prose {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.parcours-prose p + p {
+    margin-top: 20px;
+}
+
+.parcours-prose strong {
+    color: var(--bleu-fonce);
+}
+
+.parcours-skill-focus {
+    padding: 28px;
+    border-left: 4px solid var(--jaune);
+    border-radius: 0 14px 14px 0;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+
+.parcours-skill-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.parcours-project-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.parcours-project-feature {
+    grid-column: 1 / -1;
+}
+
+.parcours-project-meta,
+.parcours-document-info {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.parcours-project-meta > div,
+.parcours-document-info > div {
+    display: grid;
+    grid-template-columns: minmax(115px, 0.35fr) minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e6ecf5;
+}
+
+.parcours-project-meta dt,
+.parcours-document-info dt {
+    color: var(--bleu-fonce);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.parcours-project-meta dd,
+.parcours-document-info dd {
+    min-width: 0;
+    color: var(--gris);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.parcours-library-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.parcours-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6e5;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--texte);
+    font: inherit;
+}
+
+.parcours-select:focus-visible,
+.parcours-gallery-open:focus-visible,
+.parcours-gallery-nav:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+}
+
+.parcours-document-info {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.parcours-publication-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.parcours-publication-card {
+    padding: clamp(22px, 4vw, 32px);
+    border: 1px solid #e3eaf3;
+    border-radius: 16px;
+    background: var(--blanc);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.055);
+}
+
+.parcours-publication-card h3 {
+    margin-bottom: 12px;
+    color: var(--bleu-fonce);
+    font-size: 19px;
+}
+
+.parcours-publication-card blockquote {
+    margin: 0;
+    border-left-color: var(--bleu);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.parcours-gallery-grid figure {
+    min-width: 0;
+}
+
+.parcours-gallery-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.parcours-gallery-open img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.parcours-gallery-open:hover img {
+    transform: scale(1.025);
+}
+
+.parcours-gallery-grid figcaption {
+    padding: 12px 16px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.parcours-gallery-dialog {
+    width: min(1120px, calc(100% - 28px));
+    max-width: none;
+    max-height: 92vh;
+    margin: auto;
+    padding: 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--blanc);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.parcours-gallery-dialog::backdrop {
+    background: rgba(4, 20, 48, 0.82);
+}
+
+.parcours-gallery-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+    color: var(--bleu-fonce);
+    font-weight: 700;
+}
+
+.parcours-gallery-stage {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    justify-items: center;
+    gap: 10px;
+}
+
+.parcours-gallery-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+}
+
+.parcours-gallery-nav {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #e8f0ff;
+    color: var(--bleu);
+    cursor: pointer;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.parcours-gallery-hint {
+    margin-top: 12px;
+    color: var(--gris);
+    font-size: 13px;
+    text-align: center;
+}
+
+.parcours-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.parcours-pomodoro-card {
+    margin-top: 18px;
+    padding: clamp(24px, 4vw, 38px);
+    border-left: 5px solid var(--jaune);
+    border-radius: 0 16px 16px 0;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+
+.parcours-pomodoro-card h3 {
+    margin-bottom: 12px;
+    color: var(--bleu-fonce);
+    font-size: 24px;
+}
+
+.parcours-pomodoro-card p + p {
+    margin-top: 12px;
+}
+
+.parcours-contact h2 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+@media (max-width: 768px) {
+    .parcours-page-hero {
+        padding: 54px 22px;
+    }
+
+    .parcours-skill-grid-three,
+    .parcours-project-grid-two,
+    .parcours-publication-grid,
+    .parcours-method-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .parcours-project-feature {
+        grid-column: 1 / -1;
+    }
+
+    .parcours-gallery-open img {
+        height: 280px;
+    }
+}
+
+@media (max-width: 560px) {
+    .parcours-skill-grid-three,
+    .parcours-project-grid-two,
+    .parcours-publication-grid,
+    .parcours-method-grid,
+    .parcours-library-selects {
+        grid-template-columns: 1fr;
+    }
+
+    .parcours-project-feature {
+        grid-column: auto;
+    }
+
+    .parcours-project-meta > div,
+    .parcours-document-info > div {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .parcours-gallery-open img {
+        height: 250px;
+    }
+
+    .parcours-gallery-dialog {
+        padding: 10px;
+    }
+
+    .parcours-gallery-stage {
+        grid-template-columns: 34px minmax(0, 1fr) 34px;
+        gap: 4px;
+    }
+
+    .parcours-gallery-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .parcours-page-hero *,
+    .parcours-gallery-open img {
+        scroll-behavior: auto;
+        animation: none;
+        transition: none;
+    }
+}

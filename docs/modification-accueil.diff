@@ -1,0 +1,14 @@
+--- /mnt/user-data/uploads/index.html	2026-12-20 05:37:18.731389000 +0000
++++ index.html	2026-12-20 05:48:09.155573650 +0000
+@@ -172,9 +172,9 @@
+                 Je suis Elvis MBANZE, un passionné du développement web, de la programmation, des bases de données et des solutions numériques modernes.
+             </p>
+ 
+-            <a href="parcours.html"
++            <a href="magazine/index.html"
+                class="btn">
+-                Découvrir mon parcours
++                Elvis Magazine
+             </a>
+ 
+         </section>

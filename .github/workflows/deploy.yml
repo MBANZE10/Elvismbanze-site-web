@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Configure magazine Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.MAGAZINE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.MAGAZINE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] && [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase non configuré : le magazine affichera son message de configuration."
+            exit 0
+          fi
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Définissez MAGAZINE_SUPABASE_URL et MAGAZINE_SUPABASE_ANON_KEY ensemble."
+            exit 1
+          fi
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = "magazine/js/config.js";
+          const url = new URL(process.env.SUPABASE_URL);
+          if (url.protocol !== "https:") {
+            throw new Error("L’URL Supabase doit utiliser HTTPS.");
+          }
+          const config = {
+            SUPABASE_URL: url.origin,
+            SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY
+          };
+          fs.writeFileSync(path, "window.MAG_CONFIG = " + JSON.stringify(config, null, 2) + ";\n");
+          NODE
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

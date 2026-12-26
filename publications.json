@@ -1,0 +1,68 @@
+[
+  {
+    "id": "reseau-entreprise-tpe",
+    "status": "published",
+    "type": "document",
+    "title": "Informatique, Internet et TPE",
+    "date": null,
+    "description": "Document sur le choix et la mise en œuvre de solutions informatiques et Internet pour les petites entreprises.",
+    "cover": "image/couverture-document.svg",
+    "file": "Informatique,%20Internet%20et%20TPE%20-%20Choisir%20et%20mettre%20en%20oeuvre.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "javascript-epoc",
+    "status": "published",
+    "type": "document",
+    "title": "JavaScript E-poc",
+    "date": null,
+    "description": "Ressource de lecture consacrée à la programmation JavaScript.",
+    "cover": "image/couverture-document.svg",
+    "file": "Javascript%20E-poc%20--%20%5BJean-Christophe%20Gigniac%5D.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "css3-design-web",
+    "status": "published",
+    "type": "document",
+    "title": "CSS3 : le design web moderne",
+    "date": null,
+    "description": "Document de référence sur la mise en forme et les possibilités de CSS3.",
+    "cover": "image/couverture-document.svg",
+    "file": "CSS3-Le-design-web-moderne.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "bases-donnees-mysql",
+    "status": "published",
+    "type": "document",
+    "title": "Administrez vos bases de données avec MySQL",
+    "date": null,
+    "description": "Ressource consacrée à l’administration de bases de données avec MySQL.",
+    "cover": "image/couverture-document.svg",
+    "file": "Administrez-vos-bases-de-donn%C3%A9es-avec-MySQL.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "entreprendre-sur-le-web",
+    "status": "published",
+    "type": "document",
+    "title": "Entreprendre sur le web",
+    "date": null,
+    "description": "Document de lecture autour de l’entrepreneuriat et des activités sur le web.",
+    "cover": "image/couverture-document.svg",
+    "file": "Entreprendre%20sur%20le%20web(1)(1).pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "archive-documents",
+    "status": "published",
+    "type": "document",
+    "title": "Archive de documents",
+    "date": null,
+    "description": "Archive ZIP présente dans les fichiers du site. Son contenu n’est pas consultable directement dans le navigateur.",
+    "cover": "image/couverture-document.svg",
+    "file": "elvis%20doc.zip",
+    "format": "zip"
+  }
+]
