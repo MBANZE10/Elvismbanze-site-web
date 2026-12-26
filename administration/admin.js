@@ -53,15 +53,78 @@
   }
 
   async function publish(el) {
-    el.innerHTML = `<h2>Partager quelque chose</h2><p class="hint">Choisissez un format. La publication apparaîtra dans le Tech Magazine selon sa rubrique.</p><div class="publish-grid">
-      <button class="publish-card" data-kind="article" data-publish="photo"><b>Photo</b><span>Partager une image avec une légende</span></button>
-      <button class="publish-card" data-kind="video" data-publish="video"><b>Vidéo</b><span>Lien YouTube ou Vimeo</span></button>
-      <button class="publish-card" data-kind="tutorial" data-publish="tutoriel"><b>Tutoriel</b><span>Expliquer une méthode pas à pas</span></button>
-      <button class="publish-card" data-kind="course" data-publish="formation"><b>Formation</b><span>Créer un cours ou une formation</span></button>
-      <button class="publish-card" data-kind="news" data-publish="actualite"><b>Actualité</b><span>Partager une information avec sa source</span></button>
-      <button class="publish-card" data-kind="resource" data-publish="ressource"><b>Ressource</b><span>Publier un PDF, ZIP ou fichier</span></button>
-    </div>`;
-    el.querySelectorAll("[data-kind]").forEach((b) => (b.onclick = () => editor(el, null, b.dataset.kind, b.dataset.publish)));
+    el.innerHTML = `<div class="composer-head"><div><p class="eyebrow">Centre de publication</p><h2>Créer une publication</h2></div><button type="button" id="advanced">Éditeur avancé</button></div>
+      <div class="composer-layout">
+        <form id="composer" class="composer">
+          <div class="format-tabs" role="group" aria-label="Type de publication">
+            <button type="button" class="format-tab on" data-kind="article"><b>Photo</b><span>Image</span></button>
+            <button type="button" class="format-tab" data-kind="video"><b>Vidéo</b><span>YouTube / lien</span></button>
+            <button type="button" class="format-tab" data-kind="tutorial"><b>Tutoriel</b><span>Pas à pas</span></button>
+            <button type="button" class="format-tab" data-kind="course"><b>Formation</b><span>Programme</span></button>
+            <button type="button" class="format-tab" data-kind="news"><b>Actualité</b><span>Information</span></button>
+            <button type="button" class="format-tab" data-kind="event"><b>Événement</b><span>En ligne</span></button>
+            <button type="button" class="format-tab" data-kind="resource"><b>Ressource</b><span>PDF / fichier</span></button>
+          </div>
+          <input type="hidden" name="kind" value="article">
+          <label>Titre de la publication<input name="title" required maxlength="160" placeholder="À propos de quoi voulez-vous parler ?"></label>
+          <label>Description<textarea name="summary" rows="4" placeholder="Écrivez un résumé, une légende ou les informations principales..."></textarea></label>
+          <label>Contenu complet<textarea name="body" rows="8" placeholder="Ajoutez les détails, les étapes, les liens utiles..."></textarea></label>
+          <div class="media-upload"><label>Photo ou couverture<input type="file" accept="image/*" id="composer-image"></label><button type="button" id="paste-image">Coller une URL</button></div>
+          <input type="hidden" name="cover_url">
+          <label id="video-field" hidden>Lien vidéo YouTube ou Vimeo<input name="video_url" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+          <label id="source-field" hidden>Source ou organisateur<input name="source_name" placeholder="Nom de la source ou organisateur"></label>
+          <label id="source-link-field" hidden>Lien officiel ou lien de la source<input name="source_url" type="url" placeholder="https://..."></label>
+          <label id="event-field" hidden>Date et heure de l'événement en ligne<input name="event_date" type="datetime-local"></label>
+          <label id="resource-field" hidden>Ressource téléchargeable ou lien externe<input name="file_url" type="url" placeholder="https://.../document.pdf"></label>
+          <div class="schedule-row"><label>Publication<input name="published_at" type="datetime-local"></label><label class="chk"><input type="checkbox" name="featured"> Mettre à la une</label></div>
+          <div class="composer-actions"><button type="button" id="draft" class="secondary">Enregistrer un brouillon</button><button type="submit" class="primary" id="publish-now">Publier maintenant</button></div>
+        </form>
+        <aside class="post-preview"><div class="preview-head"><span class="avatar">EM</span><div><b>Elvis MBANZE</b><small>Publication</small></div></div><div id="preview-image" class="preview-image">Aperçu de l'image</div><h3 id="preview-title">Titre de votre publication</h3><p id="preview-summary">Votre description apparaîtra ici.</p><div class="preview-actions"><span>Voir la vidéo</span><span>Lire la suite</span></div></aside>
+      </div>`;
+
+    const f = $("#composer");
+    const applyKind = (kind) => {
+      f.elements.kind.value = kind;
+      $("#video-field").hidden = !["video", "article", "tutorial", "course"].includes(kind);
+      $("#source-field").hidden = !["news", "event", "article", "innovation", "resource"].includes(kind);
+      $("#source-link-field").hidden = !["news", "event", "article", "innovation", "resource"].includes(kind);
+      $("#event-field").hidden = kind !== "event";
+      $("#resource-field").hidden = kind !== "resource";
+    };
+    el.querySelectorAll(".format-tab").forEach((b) => (b.onclick = () => { el.querySelectorAll(".format-tab").forEach((x) => x.classList.remove("on")); b.classList.add("on"); applyKind(b.dataset.kind); }));
+    $("#advanced").onclick = () => editor(el);
+
+    const preview = () => { $("#preview-title").textContent = f.elements.title.value || "Titre de votre publication"; $("#preview-summary").textContent = f.elements.summary.value || "Votre description apparaîtra ici."; };
+    f.elements.title.oninput = f.elements.summary.oninput = preview;
+    $("#paste-image").onclick = () => { const u = prompt("Collez l’adresse publique de l’image ou utilisez une image déjà en ligne :"); if (u) { f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; } };
+    $("#composer-image").onchange = async (e) => { if (!e.target.files[0]) return; try { note("Import de l’image…", true); const u = await upload(e.target.files[0], "images"); f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; note("Image prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+
+    const save = async (draft) => {
+      if (!f.reportValidity()) return;
+      const v = Object.fromEntries(new FormData(f));
+      const publishedAt = nul(v.published_at) || (draft ? null : new Date().toISOString());
+      if (v.kind === "news" && !v.source_url) return note("Ajoutez le lien officiel de l’actualité.");
+      if (v.kind === "event" && !v.event_date) return note("Ajoutez la date et l’heure de l’événement en ligne.");
+      const rec = { kind: v.kind, title: v.title.trim(), slug: slugify(v.title) || "publication-" + Date.now().toString(36), summary: nul(v.summary), body: nul(v.body), cover_url: nul(v.cover_url), video_url: nul(v.video_url), file_url: nul(v.file_url), source_name: nul(v.source_name), source_url: nul(v.source_url), event_date: iso(v.event_date), featured: v.featured === "on", status: draft ? "draft" : "published", published_at: publishedAt };
+
+      if (!db) {
+        rec.id = "local-" + Date.now().toString(36);
+        rec.categories = null;
+        const posts = localPosts().filter((post) => post.status !== "__deleted__");
+        posts.unshift(rec);
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(posts)); }
+        catch (x) { return note("Publication trop volumineuse pour le navigateur. Importez une image plus petite."); }
+        publish(el);
+        return note(draft ? "Brouillon enregistré sur cet appareil." : "Publication enregistrée et visible sur cet appareil.", true);
+      }
+      if (!draft && !rec.published_at) rec.published_at = new Date().toISOString();
+      if (draft) rec.status = "draft";
+      const res = await db.from("contents").insert(rec).select("id").single();
+      if (res.error) return note(res.error.code === "23505" ? "Une publication porte déjà ce titre. Modifiez le titre." : res.error.message);
+      publish(el); note(draft ? "Brouillon enregistré." : "Publication envoyée.", true);
+    };
+    $("#draft").onclick = () => save(true);
+    f.onsubmit = (e) => { e.preventDefault(); save(false); };
   }
 
   async function upload(file, folder) {
@@ -85,6 +148,14 @@
   }
 
   async function dashboard(el) {
+    if (!db) {
+      const posts = localPosts();
+      const published = posts.filter((r) => r.status === "published");
+      const draft = posts.filter((r) => r.status === "draft");
+      const scheduled = published.filter((r) => r.published_at && new Date(r.published_at) > new Date()).length;
+      el.innerHTML = `<h2>Tableau de bord</h2><div class="stats"><div><b>${published.length}</b>Publiés</div><div><b>${scheduled}</b>Programmés</div><div><b>${draft.length}</b>Brouillons</div><div><b>0</b>Propositions</div></div><h3>Publiés par type</h3>${published.length ? `<table>${published.map((r) => `<tr><td>${esc(KINDS[r.kind]?.label || r.kind)}</td><td>${esc(r.title)}</td></tr>`).join("")}</table>` : "<p>Aucune publication enregistrée pour le moment.</p>"}`;
+      return;
+    }
     const [c, p] = await Promise.all([db.from("contents").select("kind,status,published_at").limit(5000), db.from("news_proposals").select("id", { count: "exact", head: true }).eq("status", "pending")]);
     if (c.error) return note(c.error.message);
     const now = new Date();
@@ -99,6 +170,17 @@
   }
 
   async function contents(el, f = {}) {
+    if (!db) {
+      let data = localPosts();
+      if (f.kind) data = data.filter((r) => r.kind === f.kind);
+      if (f.status) data = data.filter((r) => r.status === f.status);
+      const st = (r) => r.status === "draft" ? "Brouillon" : new Date(r.published_at) > new Date() ? "Programmé le " + fmtDate(r.published_at, true) : "Publié";
+      el.innerHTML = `<h2>Contenus</h2><div class="row"><select id="fk">${opt(KOPT, f.kind, "Tous les types")}</select><select id="fs">${opt([["draft", "Brouillons"], ["published", "Publiés et programmés"]], f.status, "Tous les états")}</select><button id="new" class="primary">Nouvelle publication</button></div>${data.length ? `<table>${data.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(KINDS[r.kind]?.label || r.kind)}</td><td>${esc(st(r))}</td><td><button data-id="${esc(r.id)}">Modifier</button></td></tr>`).join("")}</table>` : "<p>Aucune publication pour ces critères.</p>"}`;
+      $("#fk").onchange = $("#fs").onchange = () => contents(el, { kind: $("#fk").value, status: $("#fs").value });
+      $("#new").onclick = () => publish(el);
+      el.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => { const r = localPosts().find((x) => x.id === b.dataset.id); if (r) editor(el, r.id); }));
+      return;
+    }
     let q = db.from("contents").select("id,title,kind,status,published_at").order("updated_at", { ascending: false }).limit(200);
     if (f.kind) q = q.eq("kind", f.kind);
     if (f.status) q = q.eq("status", f.status);
@@ -113,8 +195,11 @@
 
   async function editor(el, id, presetKind, presetLabel) {
     let r = { kind: presetKind || "article", status: "draft" };
-    if (id) { const x = await db.from("contents").select("*").eq("id", id).single(); if (x.error) return note(x.error.message); r = x.data; }
-    const par = (await db.from("contents").select("id,title,kind").in("kind", ["course", "module", "tutorial"]).neq("id", id || "00000000-0000-0000-0000-000000000000").order("title")).data || [];
+    if (id) {
+      if (!db) r = localPosts().find((post) => post.id === id) || r;
+      else { const x = await db.from("contents").select("*").eq("id", id).single(); if (x.error) return note(x.error.message); r = x.data; }
+    }
+    const par = !db ? [] : (await db.from("contents").select("id,title,kind").in("kind", ["course", "module", "tutorial"]).neq("id", id || "00000000-0000-0000-0000-000000000000").order("title")).data || [];
     const v = (k) => esc(r[k] == null ? "" : r[k]);
     const fld = (k, label, inner) => `<label class="f" data-k="${k}">${label}${inner}</label>`;
     el.innerHTML = `<h2>${id ? "Modifier le contenu" : presetLabel ? `Nouvelle publication : ${esc(presetLabel)}` : "Nouveau contenu"}</h2><form id="ef" class="editor">
