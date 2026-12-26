@@ -1,6 +1,8 @@
 /* Utilitaires partagés par le magazine et l'administration. */
 (function (w) {
-  const C = w.MAG_CONFIG || {};
+  const C = w.MAG_CONFIG && w.MAG_CONFIG.SUPABASE_URL && w.MAG_CONFIG.SUPABASE_ANON_KEY
+    ? w.MAG_CONFIG
+    : { SUPABASE_URL: "https://heeobazbzbxbenalnvyk.supabase.co", SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlZW9iYXpiemJ4YmVuYWxudnlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMTgwNzQsImV4cCI6MjExMzg5NDA3NH0.sgK8YUITYoTjWcokFhY5MzFXMIMU4n3Z8gonKSOTFL8" };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const safeUrl = (u) => { if (!u) return ""; const v = String(u).trim(); if (/^data:(?:image\/(?:png|jpeg|gif|webp)|video\/(?:mp4|webm|ogg)|audio\/(?:mpeg|mp4|ogg|wav)|application\/(?:pdf|zip)|text\/plain);base64,/i.test(v)) return v; try { const x = new URL(v); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } }; /* adresse http(s) ou image locale encodée */
   const fmtDate = (d, t) => (d ? new Date(d).toLocaleString("fr-FR", t ? { dateStyle: "long", timeStyle: "short" } : { dateStyle: "long" }) : "");
