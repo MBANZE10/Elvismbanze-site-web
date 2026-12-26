@@ -57,7 +57,7 @@
   const LEARN = [["Tutoriels", "tutoriels.html", "tutorial"], ["Formations", "formations.html", "course"], ["Bibliothèque", "bibliotheque.html", "resource"], ["Glossaire", "glossaire.html", "article"]];
   const NAV2 = [["Vidéos", "videos.html", "video"], ["Innovation", "innovations.html", "innovation"], ["Agenda", "agenda.html", "event"]];
   /* « Mon espace personnel » : mêmes pages que le site principal, sans copie. Adaptez si un nom de fichier diffère. */
-  const SPACE = [["Accueil du site", "../index.html"], ["Mon parcours", "../parcours.html"], ["Mes compétences", "../competences.html"], ["Mes informations personnelles", "../apropos.html"], ["Réalisations", "../projets.html"], ["Publications et ressources", "../publications.html"], ["Vision", "../vision.html"], ["Contact", "../contact.html"]];
+  const SPACE = [["Accueil du site", "../index.html"], ["Mes informations personnelles", "../apropos.html"], ["Réalisations", "../projets.html"], ["Publications et ressources", "../publications.html"], ["Contact", "../contact.html"]];
   /* Plateforme personnelle mise en avant sur l'accueil du magazine, dans « Mon espace personnel » et en pied de page.
      Pour la retirer (après le Nouvel An, par exemple), remplacez l'objet par : const NOEL = null; */
   const NOEL = { title: "Christmas & New Year 2027", text: "Un sticker, un vœu, et une surprise vous attend.", url: "https://mbanze10.github.io/Christmas-elvismbanze-/" };
