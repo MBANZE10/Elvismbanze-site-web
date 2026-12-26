@@ -2,6 +2,8 @@
 (function () {
   const { esc, safeUrl, fmtDate, md, embed, db, configured, KINDS } = MAG;
   const demoMode = !db && !configured;
+  const LOCAL_KEY = "elvismbanze-local-publications";
+  const localPosts = () => { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]").filter((x) => x.status === "published"); } catch (e) { return []; } };
   const page = document.body.dataset.page;
   const app = document.getElementById("app");
   const SELECT = "*, categories(name,slug)";
@@ -154,7 +156,7 @@
 
   /* ---------- Données ---------- */
   async function latest(kinds, n, featured) {
-    if (demoMode) return DEMO_CONTENTS.filter((c) => kinds.includes(c.kind) && (!featured || c.featured)).sort((a, b) => b.published_at.localeCompare(a.published_at)).slice(0, n);
+    if (demoMode) return [...localPosts(), ...DEMO_CONTENTS].filter((c) => kinds.includes(c.kind) && (!featured || c.featured)).sort((a, b) => b.published_at.localeCompare(a.published_at)).slice(0, n);
     let q = db.from("contents").select(SELECT).in("kind", kinds).order("published_at", { ascending: false }).limit(n);
     if (featured) q = q.eq("featured", true);
     const { data, error } = await q;
@@ -162,7 +164,7 @@
     return data || [];
   }
   async function upcoming(n) {
-    if (demoMode) return DEMO_CONTENTS.filter((c) => c.kind === "event" && c.event_date >= new Date().toISOString()).sort((a, b) => a.event_date.localeCompare(b.event_date)).slice(0, n);
+    if (demoMode) return [...localPosts(), ...DEMO_CONTENTS].filter((c) => c.kind === "event" && c.event_date && c.event_date >= new Date().toISOString()).sort((a, b) => a.event_date.localeCompare(b.event_date)).slice(0, n);
     const day = new Date(); day.setHours(0, 0, 0, 0);
     const { data, error } = await db.from("contents").select(SELECT).eq("kind", "event").gte("event_date", day.toISOString()).order("event_date", { ascending: true }).limit(n);
     if (error) throw error;
@@ -231,7 +233,7 @@
     const from = pg === 1 ? 0 : first + (pg - 2) * PER;
     let data, count, error;
     if (demoMode) {
-      let rows = DEMO_CONTENTS.filter((x) => cfg.kinds.includes(x.kind));
+      let rows = [...localPosts(), ...DEMO_CONTENTS].filter((x) => cfg.kinds.includes(x.kind));
       if (c) rows = rows.filter((x) => x.category_id === c.id);
       if (q) rows = rows.filter((x) => (x.title + " " + (x.summary || "")).toLocaleLowerCase("fr").includes(q.toLocaleLowerCase("fr")));
       if (isEvent) {
@@ -305,7 +307,7 @@
   async function detail() {
     const slug = new URLSearchParams(location.search).get("slug") || "";
     let c;
-    if (demoMode) c = DEMO_CONTENTS.find((x) => x.slug === slug) || null;
+    if (demoMode) c = [...localPosts(), ...DEMO_CONTENTS].find((x) => x.slug === slug) || null;
     else {
       const r = await db.from("contents").select(SELECT).eq("slug", slug).maybeSingle();
       if (r.error) throw r.error;

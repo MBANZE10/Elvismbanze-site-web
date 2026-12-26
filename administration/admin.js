@@ -9,10 +9,24 @@
   const note = (m, ok) => { const n = $("#msg"); if (n) { n.textContent = m || ""; n.className = ok ? "ok" : "err"; } };
   const opt = (arr, cur, blank) => (blank !== undefined ? `<option value="">${esc(blank)}</option>` : "") + arr.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(t)}</option>`).join("");
   const KOPT = Object.entries(KINDS).map(([k, v]) => [k, v.label]);
+  const LOCAL_KEY = "elvismbanze-local-publications";
+  const LOCAL_ADMIN = { username: "admin", password: "Elvis2026!" };
+  const localPosts = () => { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch (e) { return []; } };
   const TABS = [["publish", "Publier"], ["dashboard", "Tableau de bord"], ["contents", "Contenus"], ["proposals", "Propositions"], ["feeds", "Flux RSS"], ["categories", "Catégories"], ["media", "Médiathèque"]];
   let cats = [];
 
   function login(msg) {
+    if (!db) {
+      root.innerHTML = `<form class="login" id="lf"><h1>Administration</h1><p>ELVIS MBANZE TECH MAGAZINE</p><p id="msg" class="err">${esc(msg || "")}</p><label>Nom d’administrateur<input name="username" required autocomplete="username"></label><label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Se connecter</button></form>`;
+      $("#lf").onsubmit = (e) => {
+        e.preventDefault();
+        const v = Object.fromEntries(new FormData(e.target));
+        if (v.username !== LOCAL_ADMIN.username || v.password !== LOCAL_ADMIN.password) return note("Nom d’administrateur ou mot de passe incorrect.");
+        sessionStorage.setItem("elvismbanze-admin", "connected");
+        enter({ id: "local-admin", local: true });
+      };
+      return;
+    }
     root.innerHTML = `<form class="login" id="lf"><h1>Administration</h1><p>ELVIS MBANZE TECH MAGAZINE</p><p id="msg" class="err">${esc(msg || "")}</p><label>Adresse e-mail<input name="email" type="email" required autocomplete="username"></label><label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">Se connecter</button></form>`;
     $("#lf").onsubmit = async (e) => {
       e.preventDefault();
@@ -24,12 +38,17 @@
   }
 
   async function enter(user) {
-    const a = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
-    if (!a.data) { await db.auth.signOut(); return login("Ce compte n’a pas les droits d’administration."); }
-    cats = (await db.from("categories").select("*").order("name")).data || [];
+    if (!db) {
+      if (user.local && sessionStorage.getItem("elvismbanze-admin") !== "connected") return login();
+      cats = [];
+    } else {
+      const a = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (!a.data) { await db.auth.signOut(); return login("Ce compte n’a pas les droits d’administration."); }
+      cats = (await db.from("categories").select("*").order("name")).data || [];
+    }
     root.innerHTML = `<header class="top"><strong>Tech Magazine · Administration</strong><nav>${TABS.map(([k, t]) => `<button data-t="${k}">${t}</button>`).join("")}</nav><span><a href="../magazine/index.html" target="_blank" rel="noopener">Voir le magazine</a> <button id="out">Se déconnecter</button></span></header><p id="msg" role="status"></p><section id="view"></section>`;
     root.querySelectorAll("nav button").forEach((b) => (b.onclick = () => show(b.dataset.t)));
-    $("#out").onclick = async () => { await db.auth.signOut(); login(); };
+    $("#out").onclick = async () => { if (db) await db.auth.signOut(); sessionStorage.removeItem("elvismbanze-admin"); login(); };
     show("publish");
   }
 
@@ -46,6 +65,15 @@
   }
 
   async function upload(file, folder) {
+    if (!db) {
+      if (file.size > 4 * 1024 * 1024) throw new Error("Les images locales sont limitées à 4 Mo.");
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error || new Error("Impossible de lire l’image."));
+        reader.readAsDataURL(file);
+      });
+    }
     const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
     const path = `${folder}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, "")) || "fichier"}.${ext}`;
     const up = await db.storage.from("magazine").upload(path, file, { cacheControl: "3600", upsert: false });
@@ -129,6 +157,18 @@
       if (publish && rec.kind === "news" && !rec.source_url) return note("Une actualité doit indiquer le lien de sa source originale.");
       if (publish && rec.kind === "event" && !rec.event_date) return note("Indiquez la date de l’événement.");
       if (rec.kind === "resource" && rec.file_url && rec.file_url !== r.file_url && !v.rights) return note("Confirmez que vous avez le droit de diffuser ce fichier.");
+      if (!db) {
+        rec.id = "local-" + Date.now().toString(36);
+        rec.categories = null;
+        rec.status = publish ? "published" : "draft";
+        const posts = localPosts().filter((post) => post.id !== id);
+        posts.unshift(rec);
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(posts)); }
+        catch (e) { return note("Publication trop volumineuse pour le navigateur. Utilisez une image plus petite ou Supabase."); }
+        publish(el);
+        note(publish ? "Publication enregistrée sur cet appareil." : "Brouillon enregistré sur cet appareil.", true);
+        return;
+      }
       const res = id ? await db.from("contents").update(rec).eq("id", id).select("id").single() : await db.from("contents").insert(rec).select("id").single();
       if (res.error) return note(res.error.code === "23505" ? "Cette adresse de page existe déjà : modifiez-la." : res.error.message);
       await editor(el, res.data.id);
@@ -196,7 +236,11 @@
   async function show(t) { try { note(""); await VIEWS[t]($("#view")); } catch (e) { note(e.message); } }
 
   (async function () {
-    if (!db) { root.innerHTML = `<p class="err">${configured ? "Le service de données est inaccessible." : "Renseignez magazine/js/config.js avant d’utiliser l’administration (voir docs/MAGAZINE.md)."}</p>`; return; }
+    if (!db) {
+      if (sessionStorage.getItem("elvismbanze-admin") === "connected") enter({ id: "local-admin", local: true });
+      else login();
+      return;
+    }
     const s = await db.auth.getSession();
     if (s.data.session) enter(s.data.session.user); else login();
   })();

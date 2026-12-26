@@ -2,7 +2,7 @@
 (function (w) {
   const C = w.MAG_CONFIG || {};
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const safeUrl = (u) => { if (!u) return ""; try { const x = new URL(String(u).trim()); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } }; /* adresse absolue http(s) uniquement */
+  const safeUrl = (u) => { if (!u) return ""; const v = String(u).trim(); if (/^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(v)) return v; try { const x = new URL(v); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } }; /* adresse http(s) ou image locale encodée */
   const fmtDate = (d, t) => (d ? new Date(d).toLocaleString("fr-FR", t ? { dateStyle: "long", timeStyle: "short" } : { dateStyle: "long" }) : "");
   const slugify = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 
