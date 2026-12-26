@@ -57,7 +57,7 @@
   const LEARN = [["Tutoriels", "tutoriels.html", "tutorial"], ["Formations", "formations.html", "course"], ["Bibliothèque", "bibliotheque.html", "resource"], ["Glossaire", "glossaire.html", "article"]];
   const NAV2 = [["Vidéos", "videos.html", "video"], ["Innovation", "innovations.html", "innovation"], ["Agenda", "agenda.html", "event"]];
   /* « Mon espace personnel » : mêmes pages que le site principal, sans copie. Adaptez si un nom de fichier diffère. */
-  const SPACE = [["Accueil du site", "../index.html"], ["Mes informations personnelles", "../apropos.html"], ["Réalisations", "../projets.html"], ["Publications et ressources", "../publications.html"], ["Contact", "../contact.html"]];
+  const SPACE = [];
   /* Plateforme personnelle mise en avant sur l'accueil du magazine, dans « Mon espace personnel » et en pied de page.
      Pour la retirer (après le Nouvel An, par exemple), remplacez l'objet par : const NOEL = null; */
   const NOEL = { title: "Christmas & New Year 2027", text: "Un sticker, un vœu, et une surprise vous attend.", url: "https://mbanze10.github.io/Christmas-elvismbanze-/" };
@@ -141,7 +141,7 @@
       <nav class="menu" id="menu" aria-label="Rubriques"><ul>${NAV.map(li).join("")}
         <li class="drop${LEARN.some((x) => x[1] === here) ? " on" : ""}"><details><summary>Apprendre</summary><ul>${LEARN.map(li).join("")}</ul></details></li>${NAV2.map(li).join("")}
         <li class="srch"><form action="recherche.html" role="search"><input type="search" name="q" placeholder="Rechercher" aria-label="Rechercher dans le magazine"><button type="submit" aria-label="Chercher"><i></i></button></form></li>
-        <li class="space"><details><summary>Mon espace personnel</summary><ul>${SPACE.map(li).join("")}</ul></details></li></ul></nav></div>`;
+        ${SPACE.length ? `<li class="space"><details><summary>Mon espace personnel</summary><ul>${SPACE.map(li).join("")}</ul></details></li>` : ""}</ul></nav></div>`;
     document.getElementById("site-footer").innerHTML = `<div class="foot"><div>
       <p><strong>ELVIS MBANZE TECH MAGAZINE</strong><br>Comprendre le présent. Explorer les innovations. Préparer l’avenir.<br><span class="sig">Technologie · Innovation · Science · Formation · Connaissance</span></p>
       <p><a href="../index.html">Retour au site d’Elvis MBANZE</a>${NOEL ? `<br><a href="${esc(NOEL.url)}" target="_blank" rel="noopener noreferrer">Christmas &amp; New Year 2027</a>` : ""}<br><a href="../administration/">Administration</a></p>

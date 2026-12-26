@@ -69,7 +69,7 @@
           <label>Titre de la publication<input name="title" required maxlength="160" placeholder="À propos de quoi voulez-vous parler ?"></label>
           <label>Description<textarea name="summary" rows="4" placeholder="Écrivez un résumé, une légende ou les informations principales..."></textarea></label>
           <label>Contenu complet<textarea name="body" rows="8" placeholder="Ajoutez les détails, les étapes, les liens utiles..."></textarea></label>
-          <div class="media-upload"><label>Photo ou couverture<input type="file" accept="image/*" id="composer-image"></label><button type="button" id="paste-image">Coller une URL</button></div>
+          <div class="cover-composer"><div class="cover-label"><b>Image de couverture</b><small>Ajoutez une image attrayante pour représenter la publication</small></div><div id="cover-drop" class="cover-drop"><span>Choisir une couverture</span><small>PNG, JPG ou WebP — 4 Mo maximum</small><input type="file" accept="image/png,image/jpeg,image/webp" id="composer-image"></div><button type="button" id="paste-image">Utiliser une URL d’image</button></div>
           <input type="hidden" name="cover_url">
           <label id="video-field" hidden>Lien vidéo YouTube ou Vimeo<input name="video_url" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
           <label id="source-field" hidden>Source ou organisateur<input name="source_name" placeholder="Nom de la source ou organisateur"></label>
@@ -98,8 +98,9 @@
 
     const preview = () => { $("#preview-title").textContent = f.elements.title.value || "Titre de votre publication"; $("#preview-summary").textContent = f.elements.summary.value || "Votre description apparaîtra ici."; };
     f.elements.title.oninput = f.elements.summary.oninput = preview;
-    $("#paste-image").onclick = () => { const u = prompt("Collez l’adresse publique de l’image ou utilisez une image déjà en ligne :"); if (u) { f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; } };
-    $("#composer-image").onchange = async (e) => { if (!e.target.files[0]) return; try { note("Import de l’image…", true); const u = await upload(e.target.files[0], "images"); f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; note("Image prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
+    $("#cover-drop").onclick = () => $("#composer-image").click();
+    $("#paste-image").onclick = () => { const u = prompt("Collez l’adresse publique de l’image :"); if (u && safeUrl(u)) { f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; } else if (u) note("Adresse d’image invalide."); };
+    $("#composer-image").onchange = async (e) => { if (!e.target.files[0]) return; try { note("Import de l’image…", true); const u = await upload(e.target.files[0], "images"); f.elements.cover_url.value = u; $("#preview-image").innerHTML = `<img src="${esc(safeUrl(u))}" alt="">`; $("#cover-drop").innerHTML = `<img src="${esc(safeUrl(u))}" alt="" style="width:100%;height:7.5rem;object-fit:cover;border-radius:6px">`; note("Image prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
     $("#import-file").onclick = () => $("#composer-file").click();
     $("#composer-file").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import du fichier…", true); const u = await upload(file, "files"); f.elements.file_url.value = u; $("#file-name").textContent = file.name + " — prêt"; note("Fichier prêt à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
     $("#composer-video").onchange = async (e) => { if (!e.target.files[0]) return; const file = e.target.files[0]; try { note("Import de la vidéo…", true); const u = await upload(file, "videos"); f.elements.video_url.value = u; $("#video-name").textContent = file.name + " — prêt"; $("#preview-image").innerHTML = `<video src="${esc(safeUrl(u))}" controls></video>`; note("Vidéo prête à publier.", true); } catch (x) { note("Import impossible : " + x.message); } };
@@ -108,6 +109,7 @@
       if (!f.reportValidity()) return;
       const v = Object.fromEntries(new FormData(f));
       const publishedAt = nul(v.published_at) || (draft ? null : new Date().toISOString());
+      if (!v.cover_url) return note("Ajoutez une image de couverture avant de publier.");
       if (v.kind === "news" && !v.source_url) return note("Ajoutez le lien officiel de l’actualité.");
       if (v.kind === "event" && !v.event_date) return note("Ajoutez la date et l’heure de l’événement en ligne.");
       const rec = { kind: v.kind, title: v.title.trim(), slug: slugify(v.title) || "publication-" + Date.now().toString(36), summary: nul(v.summary), body: nul(v.body), cover_url: nul(v.cover_url), video_url: nul(v.video_url), file_url: nul(v.file_url), source_name: nul(v.source_name), source_url: nul(v.source_url), event_date: iso(v.event_date), featured: v.featured === "on", status: draft ? "draft" : "published", published_at: publishedAt };
@@ -144,6 +146,7 @@
         reader.readAsDataURL(file);
       });
     }
+    if (file.size > 20 * 1024 * 1024) throw new Error("Limite Supabase : 20 Mo par fichier. Pour une grosse vidéo, utilisez YouTube ou Vimeo.");
     const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
     const path = `${folder}/${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, "")) || "fichier"}.${ext}`;
     const up = await db.storage.from("magazine").upload(path, file, { cacheControl: "3600", upsert: false });
